@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../Principal/script.js" defer></script>
+    <link rel="stylesheet" href="../style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Leitura de inputs</h1>
+    </header><br>
+
+    <label>Nome:</label><input type="text" id="nome"><br>
+    <label>Senha:</label><input type="password" id="senha"><br>
+    <button onclick="registro()">Cadastrar</button>
+    <p id="mensagem"></p>
+    <ul id="result"></ul>
+
+
+    <script>
+        var id = 0;
+        function registro(){
+            id++;
+            var nome = document.getElementById('nome').value;
+            var senha = document.getElementById('senha').value;
+            var res = document.getElementById('result');
+
+            if(nome ==''){
+                document.getElementById('mensagem').innerText = 'Nome Vazio';
+            }else if(senha ==''){
+                document.getElementById('mensagem').innerText = 'Senha Vazia';
+            }else{
+                var lerid = document.createElement('li');
+                lerid.textContent = 'ID: '+ id;
+
+                var lernome = document.createElement('li');
+                lernome.textContent = 'Nome: '+nome;
+
+                let senharmz = document.createElement('span');
+                senharmz.textContent = '*******';
+                senharmz.dataset.senha = senha;
+                senharmz.dataset.visivel = 'false';
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent= 'visualizar';
+
+                btn.onclick = function(){
+                    if(senharmz.dataset.visivel == 'false'){
+                        senharmz.textContent = senharmz.dataset.senha;
+                        senharmz.dataset.visivel = 'true';
+                        btn.textContent = 'esconder'
+                    }else{
+                        senharmz.textContent = '*******';
+                        senharmz.dataset.visivel = 'false';
+                        btn.textContent = 'vizualizar'
+                    }
+                }
+
+                res.appendChild(lerid);
+                res.appendChild(lernome);
+                res.appendChild(senharmz);
+                res.appendChild(btn);
+
+                document.getElementById('mensagem').innerText = '';
+            }
+        }
+
+    </script>
+    <footer id="Pezinho">
+    </footer>
+</body>
+</html>

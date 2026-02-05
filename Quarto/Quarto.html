@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../Principal/script.js" defer></script>
+    <link rel="stylesheet" href="../style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Alteração de Valores</h1>
+    </header><br>
+    <div>
+        <label for="bordaNumero">Digite o valor da espessura da borda:</label>
+        <input id="bordaNumero" type="number">
+        <br>
+        <label for="bordaCor">Selecione a cor da borda:</label>
+        <input id="bordaCor" type="color">
+        <br>
+        <label for="bordaRaio">Selecione a circuferencia da borda:</label>
+        <input id="bordaRaio" type="number" min="0" max="100">
+        <button onclick="salvaBorda()">Alterar</button>
+        <hr>
+    </div>
+    <div class="container">
+    
+        <div class="b" style="margin: 1px;">
+        </div>
+        <div class="b" style="margin: 1px;">
+        </div>
+        <div class="b" style="margin: 1px;">
+        </div>
+        <div class="b" style="margin: 1px;">
+        </div>
+        <div class="b" style="margin: 1px;">
+        </div>
+        <div class="b" style="margin: 1px;">
+        </div>
+    </div>
+
+
+    <footer id="Pezinho">
+    </footer>
+
+    <script>
+        const borda = document.querySelectorAll('.b');
+        var valorDBorda,corDBorda,raioDBorda = 0;
+
+        function salvaBorda(){
+            valorDBorda = document.getElementById('bordaNumero').value;
+            corDBorda = document.getElementById('bordaCor').value;
+            raioDBorda = document.getElementById('bordaRaio').value;
+            console.log(borda);
+            borda.forEach(element => {
+                element.style.border = valorDBorda + 'px solid'+ corDBorda;
+                element.style.borderRadius = raioDBorda+'%';
+            });
+        }
+
+    </script>
+
+    <style>
+        .container {
+        display: flex;
+        }
+        .bloco {
+        flex: 1; /* Divide o espaço igualmente entre os blocos */
+        padding: 10px;
+        }
+        .b{
+            border: 100px solid black;
+            border-radius: 50%;
+        }
+    </style>
+</body>
+</html>

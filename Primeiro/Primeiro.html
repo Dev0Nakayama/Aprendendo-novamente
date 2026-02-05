@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../Principal/script.js" defer></script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Calculadora</h1>
+    </header>
+    <div class="corpo">
+        <div class="calculadora">
+            <div class="tela">
+                <input id="storage" class="storage" type="text" readonly>
+                <input id="conta" class="conta" type="text" readonly>
+            </div>
+            <div id="teclas" class="teclas">
+                <button>←</button>
+                <button>0</button>
+                <button>/</button>
+                <button>*</button>
+                <button>9</button>
+                <button>8</button>
+                <button>7</button>
+                <button>-</button>
+                <button>6</button>
+                <button>5</button>
+                <button>4</button>
+                <button>+</button>
+                <button>3</button>
+                <button>2</button>
+                <button>1</button>
+                <button id="enter" class="enter">=</button>
+            </div>
+        </div>
+    </div>   
+    
+    <script>
+        const teclas = document.getElementById('teclas');
+        const storage = document.getElementById('storage');
+        const conta = document.getElementById('conta');
+        const enter = document.getElementById('enter');
+        let numString ='';
+        let fim = false;
+        
+        teclas.addEventListener('click',(event)=>{
+            if(event.target.tagName === 'BUTTON'){
+                const valor = event.target.textContent;
+
+                if(!isNaN(valor)){
+                    if(fim){
+                        storage.value = '';
+                        conta.value = '';
+                        numString = '';
+                        fim = false;
+                    }
+                }
+
+                //transforma numero em string concatenada
+                numString += valor;
+
+
+
+                //escreve na tela de baixo
+                conta.value += valor;
+
+                switch(valor){
+                    case'+':
+                    //passa o valor pra tela de cima
+                    storage.value = numString;
+                    //limpa tela de baixo
+                    conta.value = '';
+                    enter.dataset.index = '+';
+                    break;
+                    case'-':
+                    storage.value = numString;
+                    conta.value = '';
+                    enter.dataset.index = '-';
+                    break;
+                    case'*':
+                    storage.value = numString;
+                    conta.value = '';
+                    enter.dataset.index = '*';
+                    break;
+                    case'/':
+                    storage.value = numString;
+                    conta.value = '';
+                    enter.dataset.index = '/';
+                    break;
+
+                    case'←':
+                    conta.value = conta.value.slice(0, -2);
+                    numString = numString.slice(0, -2);
+                    break;
+
+                    case'=':
+                    conta.value = conta.value.slice(0, -1);
+
+                    var num1 = Number(storage.value.slice(0, -1));
+                    var num2 = Number(conta.value);
+                    var logico = enter.dataset.index;
+                    
+                    var result = eval(num1+logico+num2);
+
+                    conta.value = '';
+                    storage.value = result;
+
+                    fim=true;
+                    break;
+                }
+
+
+            }
+        })
+        
+    </script>
+
+<footer id="Pezinho">
+</footer>
+</body>
+</html>

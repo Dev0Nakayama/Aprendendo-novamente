@@ -1,0 +1,17 @@
+:root{
+    --azul-profundo: #192524;
+    --azul-ciano: #3c5759;
+    --azul-claro: #d1ebdb;
+    --verde-bege: #959d90;
+    --cinza-fumasa: #d0d5ce;
+    --branco-bege: #efece9;
+}
+.quadro{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 25px;
+    padding: 2px;
+    background-color: var(--verde-bege);
+    border: 3px var(--dourado-classico) solid;
+    color: var(--creme-quente);
+    border-radius: 3px;
+}
